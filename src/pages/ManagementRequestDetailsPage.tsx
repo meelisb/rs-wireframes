@@ -92,6 +92,8 @@ const ManagementRequestDetailsPage = () => {
   useEffect(() => {
     if (requestId) {
       setRequestDetails(mockManagementRequestDetails[requestId] || null);
+    } else {
+      setRequestDetails(null);
     }
   }, [requestId]);
 
@@ -125,46 +127,48 @@ const ManagementRequestDetailsPage = () => {
     navigate('/management-requests');
   };
 
-  if (!requestDetails) {
-    return <div className="p-4">Management Request not found.</div>;
-  }
+  const currentRequestId = requestDetails?.id || 'N/A';
+  const complementaryRequestId = requestDetails?.complementaryRequestId || 'N/A';
+  const requestIdsForDialog = requestDetails?.complementaryRequestId ? `${currentRequestId} and ${complementaryRequestId}` : currentRequestId;
 
   return (
     <div className="flex flex-col p-4 gap-4">
       {/* Screen name and purpose */}
-      <h1 className="text-xl font-bold">Management Request Details - {requestDetails.id}</h1>
+      <h1 className="text-xl font-bold">Management Request Details - {currentRequestId}</h1>
       <p className="text-sm">View detailed information about the management request.</p>
 
       {/* Information about the Request Section */}
       <div className="border p-4 flex flex-col gap-2">
         <h2 className="text-lg font-medium">Information about the Request</h2>
-        <p><strong>Request ID:</strong> {requestDetails.id}</p>
-        <p><strong>Received:</strong> {requestDetails.received}</p>
-        <p><strong>Source:</strong> {requestDetails.source}</p>
-        <p><strong>Status:</strong> {requestDetails.status}</p>
-        {requestDetails.complementaryRequestId && (
+        <p><strong>Request ID:</strong> {currentRequestId}</p>
+        <p><strong>Received:</strong> {requestDetails?.received || 'N/A'}</p>
+        <p><strong>Source:</strong> {requestDetails?.source || 'N/A'}</p>
+        <p><strong>Status:</strong> {requestDetails?.status || 'N/A'}</p>
+        {requestDetails?.complementaryRequestId && (
           <p><strong>Complementary/Revoking request ID:</strong> {requestDetails.complementaryRequestId}</p>
         )}
-        {requestDetails.comments && (
+        {requestDetails?.comments && (
           <p><strong>Comments:</strong> "{requestDetails.comments}"</p>
         )}
+        {!requestDetails && <p className="text-sm text-gray-500">No request information available.</p>}
       </div>
 
       {/* Information about the Security Server Section */}
       <div className="border p-4 flex flex-col gap-2">
         <h2 className="text-lg font-medium">Information about the Security Server</h2>
-        <p><strong>Owner Name:</strong> {requestDetails.ownerName}</p>
-        <p><strong>Owner Class:</strong> {requestDetails.ownerClass}</p>
-        <p><strong>Owner Code:</strong> {requestDetails.ownerCode}</p>
-        <p><strong>Server Code:</strong> {requestDetails.serverCode}</p>
-        <p><strong>Address:</strong> {requestDetails.address}</p>
-        <p><strong>Listening Port:</strong> {requestDetails.listeningPort}</p>
+        <p><strong>Owner Name:</strong> {requestDetails?.ownerName || 'N/A'}</p>
+        <p><strong>Owner Class:</strong> {requestDetails?.ownerClass || 'N/A'}</p>
+        <p><strong>Owner Code:</strong> {requestDetails?.ownerCode || 'N/A'}</p>
+        <p><strong>Server Code:</strong> {requestDetails?.serverCode || 'N/A'}</p>
+        <p><strong>Address:</strong> {requestDetails?.address || 'N/A'}</p>
+        <p><strong>Listening Port:</strong> {requestDetails?.listeningPort || 'N/A'}</p>
+        {!requestDetails && <p className="text-sm text-gray-500">No security server information available.</p>}
       </div>
 
       {/* Information about the Request Object Section */}
       <div className="border p-4 flex flex-col gap-2">
         <h2 className="text-lg font-medium">Information about the Request Object</h2>
-        {requestDetails.requestObjectType === 'Certificate' && requestDetails.certificateDetails && (
+        {requestDetails?.requestObjectType === 'Certificate' && requestDetails.certificateDetails ? (
           <div>
             <p><strong>For a Certificate:</strong></p>
             <p className="ml-4"><strong>CA:</strong> {requestDetails.certificateDetails.ca}</p>
@@ -172,8 +176,7 @@ const ManagementRequestDetailsPage = () => {
             <p className="ml-4"><strong>Subject:</strong> {requestDetails.certificateDetails.subject}</p>
             <p className="ml-4"><strong>Expires:</strong> {requestDetails.certificateDetails.expires}</p>
           </div>
-        )}
-        {requestDetails.requestObjectType === 'Client' && requestDetails.clientDetails && (
+        ) : requestDetails?.requestObjectType === 'Client' && requestDetails.clientDetails ? (
           <div>
             <p><strong>For a Client:</strong></p>
             <p className="ml-4"><strong>Name:</strong> {requestDetails.clientDetails.name}</p>
@@ -181,37 +184,41 @@ const ManagementRequestDetailsPage = () => {
             <p className="ml-4"><strong>Code:</strong> {requestDetails.clientDetails.code}</p>
             <p className="ml-4"><strong>Subsystem Code:</strong> {requestDetails.clientDetails.subsystemCode}</p>
           </div>
+        ) : (
+          <p className="text-sm text-gray-500">No request object information available.</p>
         )}
       </div>
 
       {/* Main actions */}
-      <div className="flex justify-end gap-2">
-        <button onClick={handleDecline} className="p-2 border">
-          Decline
-        </button>
-        <button onClick={handleApprove} className="p-2 border">
-          Approve
-        </button>
-      </div>
+      {requestDetails && requestDetails.status === 'SUBMITTED FOR APPROVAL' && (
+        <div className="flex justify-end gap-2">
+          <button onClick={handleDecline} className="p-2 border">
+            Decline
+          </button>
+          <button onClick={handleApprove} className="p-2 border">
+            Approve
+          </button>
+        </div>
+      )}
 
       {/* Dialogs */}
-      {isApproveCertDialogOpen && requestDetails.complementaryRequestId && (
+      {isApproveCertDialogOpen && requestDetails && (
         <ApproveCertificateRegistrationDialog
-          requestIds={`${requestDetails.id} and ${requestDetails.complementaryRequestId}`}
+          requestIds={requestIdsForDialog}
           onClose={() => setIsApproveCertDialogOpen(false)}
           onApprove={confirmApproveCert}
         />
       )}
-      {isApproveClientDialogOpen && requestDetails.complementaryRequestId && (
+      {isApproveClientDialogOpen && requestDetails && (
         <ApproveClientRegistrationDialog
-          requestIds={`${requestDetails.id} and ${requestDetails.complementaryRequestId}`}
+          requestIds={requestIdsForDialog}
           onClose={() => setIsApproveClientDialogOpen(false)}
           onApprove={confirmApproveClient}
         />
       )}
-      {isDeclineDialogOpen && requestDetails.complementaryRequestId && (
+      {isDeclineDialogOpen && requestDetails && (
         <DeclineRegistrationDialog
-          requestIds={`${requestDetails.id} and ${requestDetails.complementaryRequestId}`}
+          requestIds={requestIdsForDialog}
           onClose={() => setIsDeclineDialogOpen(false)}
           onDecline={confirmDecline}
         />

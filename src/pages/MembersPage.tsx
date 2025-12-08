@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Search, Plus, Trash2, Eye } from 'lucide-react';
+import { Search, Plus, Eye } from 'lucide-react'; // Removed Trash2
 import { Link } from 'react-router-dom';
 import AddMemberDialog from '@/components/AddMemberDialog';
 import DeleteMemberDialog from '@/components/DeleteMemberDialog';
@@ -42,12 +42,14 @@ const MembersPage = () => {
   const [members, setMembers] = useState<Member[]>(initialMembers);
   const [searchTerm, setSearchTerm] = useState('');
   const [isAddMemberDialogOpen, setIsAddMemberDialogOpen] = useState(false);
-  const [isDeleteMemberDialogOpen, setIsDeleteMemberDialogOpen] = useState(false);
-  const [memberToDelete, setMemberToDelete] = useState<Member | null>(null);
+  // DeleteMemberDialog state is now managed in MemberDetailsPage
+  // const [isDeleteMemberDialogOpen, setIsDeleteMemberDialogOpen] = useState(false);
+  // const [memberToDelete, setMemberToDelete] = useState<Member | null>(null);
 
   const filteredMembers = members.filter(member =>
     member.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
-    member.code.toLowerCase().includes(searchTerm.toLowerCase())
+    member.code.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    member.memberClass.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
   const handleAddMember = (newMember: Omit<Member, 'id'>) => {
@@ -56,27 +58,39 @@ const MembersPage = () => {
     setIsAddMemberDialogOpen(false);
   };
 
-  const handleDeleteMember = () => {
-    if (memberToDelete) {
-      setMembers(members.filter(m => m.id !== memberToDelete.id));
-      setMemberToDelete(null);
-      setIsDeleteMemberDialogOpen(false);
-    }
-  };
+  // handleDeleteMember is now managed in MemberDetailsPage
+  // const handleDeleteMember = () => {
+  //   if (memberToDelete) {
+  //     setMembers(members.filter(m => m.id !== memberToDelete.id));
+  //     setMemberToDelete(null);
+  //     setIsDeleteMemberDialogOpen(false);
+  //   }
+  // };
 
   return (
     <div className="flex flex-col p-4 gap-4">
       {/* Screen name and purpose */}
-      <h1 className="text-xl font-bold">UXP Members</h1>
-      <p className="text-sm">View and manage UXP members.</p>
+      <div className="flex justify-between items-center">
+        <div>
+          <h1 className="text-xl font-bold">UXP Members</h1>
+          <p className="text-sm">View and manage UXP members.</p>
+        </div>
+        <button
+          onClick={() => setIsAddMemberDialogOpen(true)}
+          className="p-2 border flex items-center gap-1"
+        >
+          <Plus size={16} /> Add UXP Member
+        </button>
+      </div>
+
 
       {/* Search Box */}
-      <div className="flex items-center gap-2 border p-2">
+      <div className="flex items-center gap-2 border p-2 w-full max-w-sm"> {/* Shortened search box */}
         <Search size={16} />
         <input
           type="text"
           placeholder="Search member"
-          className="flex-grow p-1"
+          className="flex-grow p-1 outline-none"
           value={searchTerm}
           onChange={(e) => setSearchTerm(e.target.value)}
         />
@@ -103,30 +117,12 @@ const MembersPage = () => {
                   <Link to={`/members/${member.id}`} className="p-1 border">
                     <Eye size={16} />
                   </Link>
-                  <button
-                    onClick={() => {
-                      setMemberToDelete(member);
-                      setIsDeleteMemberDialogOpen(true);
-                    }}
-                    className="p-1 border"
-                  >
-                    <Trash2 size={16} />
-                  </button>
+                  {/* Removed Delete icon */}
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
-      </div>
-
-      {/* Main actions */}
-      <div className="flex justify-end">
-        <button
-          onClick={() => setIsAddMemberDialogOpen(true)}
-          className="p-2 border"
-        >
-          <Plus size={16} className="inline-block mr-1" /> Add UXP Member
-        </button>
       </div>
 
       {/* Dialogs */}
@@ -136,16 +132,7 @@ const MembersPage = () => {
           onAdd={handleAddMember}
         />
       )}
-      {isDeleteMemberDialogOpen && memberToDelete && (
-        <DeleteMemberDialog
-          memberName={memberToDelete.name}
-          onClose={() => {
-            setIsDeleteMemberDialogOpen(false);
-            setMemberToDelete(null);
-          }}
-          onDelete={handleDeleteMember}
-        />
-      )}
+      {/* DeleteMemberDialog is now triggered from MemberDetailsPage */}
     </div>
   );
 };
