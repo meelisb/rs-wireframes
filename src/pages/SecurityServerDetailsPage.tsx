@@ -4,8 +4,8 @@ import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { Trash2 } from 'lucide-react';
 import DeleteSecurityServerDialog from '@/components/DeleteSecurityServerDialog';
-import CreateClientDeletionRequestDialog from '@/components/CreateClientDeletionRequestDialog'; // Import new dialog
-import CreateCertificateDeletionRequestDialog from '@/components/CreateCertificateDeletionRequestDialog'; // Import new dialog
+import CreateClientDeletionRequestDialog from '@/components/CreateClientDeletionRequestDialog';
+import CreateCertificateDeletionRequestDialog from '@/components/CreateCertificateDeletionRequestDialog';
 
 // Mock data for Security Server Details
 interface SecurityServerDetail {
@@ -31,6 +31,46 @@ interface SecurityServerDetail {
 }
 
 const mockSecurityServerDetails: Record<string, SecurityServerDetail> = {
+  'ANDEVIS-TURVA-LIVE': {
+    ownerName: 'aktsiaselts Andevis', ownerClass: 'COM', ownerCode: '10102368', serverCode: 'ANDEVIS-TURVA-LIVE',
+    registrationDate: '2023-01-01', address: '192.168.0.1', listeningPort: 4400, clients: [], authenticationCertificates: []
+  },
+  'azure-xroad': {
+    ownerName: 'Registrite ja Infosüsteemide Keskus', ownerClass: 'GOV', ownerCode: '70000310', serverCode: 'azure-xroad',
+    registrationDate: '2023-02-01', address: '192.168.0.2', listeningPort: 4400, clients: [], authenticationCertificates: []
+  },
+  'eeht-01': {
+    ownerName: 'Riigi Infosüsteemi Amet',
+    ownerClass: 'GOV',
+    ownerCode: '70006317',
+    serverCode: 'eeht-01',
+    registrationDate: '2023-05-20',
+    address: '10.0.0.5',
+    listeningPort: 4400,
+    clients: [
+      { name: 'Eesti Energia Aktsiaselts', class: 'COM', code: '10421629', subsystemCode: 'energia' },
+    ],
+    authenticationCertificates: [
+      {
+        ca: 'Riigi Infosüsteemi Amet',
+        serialNumber: '9876543210',
+        subject: 'CN=RIA, O=RIA',
+        expires: '2025-11-01T10:00:00.000+0200',
+      },
+    ],
+  },
+  'eeht-02': {
+    ownerName: 'Riigi Infosüsteemi Amet', ownerClass: 'GOV', ownerCode: '70006317', serverCode: 'eeht-02',
+    registrationDate: '2023-06-01', address: '10.0.0.6', listeningPort: 4400, clients: [], authenticationCertificates: []
+  },
+  'eeht-03': {
+    ownerName: 'Riigi Infosüsteemi Amet', ownerClass: 'GOV', ownerCode: '70006317', serverCode: 'eeht-03',
+    registrationDate: '2023-07-01', address: '10.0.0.7', listeningPort: 4400, clients: [], authenticationCertificates: []
+  },
+  'eeoutss': {
+    ownerName: 'Riigi Infosüsteemi Amet', ownerClass: 'GOV', ownerCode: '70006317', serverCode: 'eeoutss',
+    registrationDate: '2023-08-01', address: '10.0.0.8', listeningPort: 4400, clients: [], authenticationCertificates: []
+  },
   'EEXTTEE': {
     ownerName: 'Eesti Energia Aktsiaselts',
     ownerClass: 'COM',
@@ -64,25 +104,41 @@ const mockSecurityServerDetails: Record<string, SecurityServerDetail> = {
       },
     ],
   },
-  'eeht-01': {
-    ownerName: 'Riigi Infosüsteemi Amet',
-    ownerClass: 'GOV',
-    ownerCode: '70006317',
-    serverCode: 'eeht-01',
-    registrationDate: '2023-05-20',
-    address: '10.0.0.5',
-    listeningPort: 4400,
-    clients: [
-      { name: 'Eesti Energia Aktsiaselts', class: 'COM', code: '10421629', subsystemCode: 'energia' },
-    ],
-    authenticationCertificates: [
-      {
-        ca: 'Riigi Infosüsteemi Amet',
-        serialNumber: '9876543210',
-        subject: 'CN=RIA, O=RIA',
-        expires: '2025-11-01T10:00:00.000+0200',
-      },
-    ],
+  'Innovaatik-elive': {
+    ownerName: 'Innovaatik OÜ', ownerClass: 'COM', ownerCode: '11439963', serverCode: 'Innovaatik-elive',
+    registrationDate: '2023-09-01', address: '192.168.0.9', listeningPort: 4400, clients: [], authenticationCertificates: []
+  },
+  'julianus-xtree-toodang': {
+    ownerName: 'Julianus Inkasso OÜ', ownerClass: 'COM', ownerCode: '10686553', serverCode: 'julianus-xtree-toodang',
+    registrationDate: '2023-10-01', address: '192.168.0.10', listeningPort: 4400, clients: [], authenticationCertificates: []
+  },
+  'livesecserver': {
+    ownerName: 'AS SEB Pank', ownerClass: 'COM', ownerCode: '10004252', serverCode: 'livesecserver',
+    registrationDate: '2023-11-01', address: '192.168.0.11', listeningPort: 4400, clients: [], authenticationCertificates: []
+  },
+  'mkm-live': {
+    ownerName: 'Majandus- ja Kommunikatsiooniministeerium', ownerClass: 'GOV', ownerCode: '70003158', serverCode: 'mkm-live',
+    registrationDate: '2023-12-01', address: '192.168.0.12', listeningPort: 4400, clients: [], authenticationCertificates: []
+  },
+  'MNT_live1': {
+    ownerName: 'Transpordiamet', ownerClass: 'GOV', ownerCode: '70001490', serverCode: 'MNT_live1',
+    registrationDate: '2024-01-01', address: '192.168.0.13', listeningPort: 4400, clients: [], authenticationCertificates: []
+  },
+  'MNTLIVEXTEE': {
+    ownerName: 'Transpordiamet', ownerClass: 'GOV', ownerCode: '70001490', serverCode: 'MNTLIVEXTEE',
+    registrationDate: '2024-02-01', address: '192.168.0.14', listeningPort: 4400, clients: [], authenticationCertificates: []
+  },
+  'monitoring': {
+    ownerName: 'Riigi Infosüsteemi Amet', ownerClass: 'GOV', ownerCode: '70006317', serverCode: 'monitoring',
+    registrationDate: '2024-03-01', address: '192.168.0.15', listeningPort: 4400, clients: [], authenticationCertificates: []
+  },
+  'pak002.tlp.raad.tartu.ee': {
+    ownerName: 'OÜ Tartu Kesklinna Perearstikeskus', ownerClass: 'COM', ownerCode: '10534369', serverCode: 'pak002.tlp.raad.tartu.ee',
+    registrationDate: '2024-04-01', address: '192.168.0.16', listeningPort: 4400, clients: [], authenticationCertificates: []
+  },
+  'som_prod': {
+    ownerName: 'Sotsiaalministeerium', ownerClass: 'GOV', ownerCode: '70001952', serverCode: 'som_prod',
+    registrationDate: '2024-05-01', address: '192.168.0.17', listeningPort: 4400, clients: [], authenticationCertificates: []
   },
 };
 
@@ -99,9 +155,17 @@ const SecurityServerDetailsPage = () => {
 
   useEffect(() => {
     if (serverCode) {
-      setServerDetails(mockSecurityServerDetails[serverCode] || null);
+      // Ensure serverDetails is always an object, even if empty, to avoid 'not found' message
+      const foundServer = mockSecurityServerDetails[serverCode] || {
+        ownerName: '---', ownerClass: '---', ownerCode: '---', serverCode: serverCode,
+        registrationDate: '---', address: '---', listeningPort: 0, clients: [], authenticationCertificates: []
+      };
+      setServerDetails(foundServer);
     } else {
-      setServerDetails(null);
+      setServerDetails({
+        ownerName: '---', ownerClass: '---', ownerCode: '---', serverCode: '---',
+        registrationDate: '---', address: '---', listeningPort: 0, clients: [], authenticationCertificates: []
+      });
     }
   }, [serverCode]);
 
@@ -125,10 +189,10 @@ const SecurityServerDetailsPage = () => {
     // In a real app, this would trigger an API call and potentially navigate to management requests
   };
 
-  const currentServerCode = serverDetails?.serverCode || 'N/A';
-  const ownerName = serverDetails?.ownerName || 'N/A';
-  const ownerClass = serverDetails?.ownerClass || 'N/A';
-  const ownerCode = serverDetails?.ownerCode || 'N/A';
+  const currentServerCode = serverDetails?.serverCode || '---';
+  const ownerName = serverDetails?.ownerName || '---';
+  const ownerClass = serverDetails?.ownerClass || '---';
+  const ownerCode = serverDetails?.ownerCode || '---';
 
   return (
     <div className="flex flex-col p-4 gap-4">
@@ -138,7 +202,7 @@ const SecurityServerDetailsPage = () => {
           <h1 className="text-xl font-bold">Security Server Details - {currentServerCode}</h1>
           <p className="text-sm">View detailed information about the security server.</p>
         </div>
-        {serverDetails && (
+        {serverDetails && serverDetails.serverCode !== '---' && ( // Only show delete button if a real server is loaded
           <button onClick={() => setIsDeleteDialogOpen(true)} className="p-2 border flex items-center gap-1">
             <Trash2 size={16} /> Delete Server
           </button>
@@ -152,9 +216,9 @@ const SecurityServerDetailsPage = () => {
         <p><strong>Owner Class:</strong> {ownerClass}</p>
         <p><strong>Owner Code:</strong> {ownerCode}</p>
         <p><strong>Server Code:</strong> {currentServerCode}</p>
-        <p><strong>Registration Date:</strong> {serverDetails?.registrationDate || 'N/A'}</p>
-        <p><strong>Address:</strong> {serverDetails?.address || 'N/A'}</p>
-        <p><strong>Listening Port:</strong> {serverDetails?.listeningPort || 'N/A'}</p>
+        <p><strong>Registration Date:</strong> {serverDetails?.registrationDate || '---'}</p>
+        <p><strong>Address:</strong> {serverDetails?.address || '---'}</p>
+        <p><strong>Listening Port:</strong> {serverDetails?.listeningPort || '---'}</p>
       </div>
 
       {/* Clients Section */}
@@ -244,14 +308,14 @@ const SecurityServerDetailsPage = () => {
       </div>
 
       {/* Dialogs */}
-      {isDeleteDialogOpen && serverDetails && (
+      {isDeleteDialogOpen && serverDetails && serverDetails.serverCode !== '---' && (
         <DeleteSecurityServerDialog
           serverCode={serverDetails.serverCode}
           onClose={() => setIsDeleteDialogOpen(false)}
           onDelete={handleDeleteServer}
         />
       )}
-      {isClientDeletionDialogOpen && clientToDelete && serverDetails && (
+      {isClientDeletionDialogOpen && clientToDelete && serverDetails && serverDetails.serverCode !== '---' && (
         <CreateClientDeletionRequestDialog
           clientName={clientToDelete.name}
           securityServerCode={serverDetails.serverCode}
@@ -263,7 +327,7 @@ const SecurityServerDetailsPage = () => {
           onDelete={handleCreateClientDeletionRequest}
         />
       )}
-      {isCertificateDeletionDialogOpen && certificateToDelete && serverDetails && (
+      {isCertificateDeletionDialogOpen && certificateToDelete && serverDetails && serverDetails.serverCode !== '---' && (
         <CreateCertificateDeletionRequestDialog
           certificateSubject={certificateToDelete.subject}
           certificateDetails={certificateToDelete}

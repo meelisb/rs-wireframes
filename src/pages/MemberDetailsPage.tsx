@@ -74,7 +74,7 @@ const MemberDetailsPage = () => {
   const [isAddSubsystemDialogOpen, setIsAddSubsystemDialogOpen] = useState(false);
   const [isDeleteSubsystemDialogOpen, setIsDeleteSubsystemDialogOpen] = useState(false);
   const [subsystemToDelete, setSubsystemToDelete] = useState<Subsystem | null>(null);
-  const [isDeleteMemberDialogOpen, setIsDeleteMemberDialogOpen] = useState(false); // State for delete member dialog
+  const [isDeleteMemberDialogOpen, setIsDeleteMemberDialogOpen] = useState(false);
 
   useEffect(() => {
     if (memberId) {
@@ -89,11 +89,11 @@ const MemberDetailsPage = () => {
 
   const handleAddSubsystem = (newSubsystemCode: string) => {
     if (memberId) {
-      const id = `s${subsystems.length + 1}`; // Simple ID generation
+      const id = `s${subsystems.length + 1}`;
       const newSubsystem: Subsystem = {
         id,
-        code: `${newSubsystemCode} (HTTPS)`, // Assuming HTTPS for simplicity
-        securityServerCode: 'eeht-01', // Default for mock
+        code: `${newSubsystemCode} (HTTPS)`,
+        securityServerCode: 'eeht-01',
       };
       setSubsystems([...subsystems, newSubsystem]);
       setIsAddSubsystemDialogOpen(false);
@@ -110,15 +110,15 @@ const MemberDetailsPage = () => {
 
   const handleDeleteMember = () => {
     if (member) {
-      // In a real app, this would call an API to delete the member
       console.log(`Deleting member: ${member.name}`);
       setIsDeleteMemberDialogOpen(false);
-      navigate('/members'); // Navigate back to the list after deletion
+      navigate('/members');
     }
   };
 
-  const memberName = member?.name || 'Unknown Member';
-  const memberClass = member?.memberClass || 'N/A';
+  const memberName = member?.name || '---';
+  const memberClass = member?.memberClass || '---';
+  const memberCode = member?.code || '---';
 
   return (
     <div className="flex flex-col p-4 gap-4">
@@ -141,9 +141,9 @@ const MemberDetailsPage = () => {
       {/* Member Details Section (always present, potentially empty) */}
       <div className="border p-4 flex flex-col gap-2">
         <h2 className="text-lg font-medium">Member Information</h2>
-        <p><strong>Name:</strong> {member?.name || 'N/A'}</p>
-        <p><strong>Class:</strong> {member?.memberClass || 'N/A'}</p>
-        <p><strong>Code:</strong> {member?.code || 'N/A'}</p>
+        <p><strong>Name:</strong> {memberName}</p>
+        <p><strong>Class:</strong> {memberClass}</p>
+        <p><strong>Code:</strong> {memberCode}</p>
       </div>
 
       {/* Subsystems Section */}

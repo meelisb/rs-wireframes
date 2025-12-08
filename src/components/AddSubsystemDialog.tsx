@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Info } from 'lucide-react';
+// Removed Info import as it's no longer needed
 
 interface AddSubsystemDialogProps {
   memberName: string;
@@ -26,7 +26,7 @@ const AddSubsystemDialog: React.FC<AddSubsystemDialogProps> = ({ memberName, mem
         <h2 className="text-lg font-bold">Add Subsystem to {memberName} ({memberClass})</h2>
         <p className="text-sm">Enter the code for the new subsystem.</p>
 
-        {/* Input field with tooltip */}
+        {/* Input field */}
         <div className="flex flex-col gap-2">
           <label className="font-medium">Subsystem Code</label>
           <input
@@ -35,10 +35,7 @@ const AddSubsystemDialog: React.FC<AddSubsystemDialogProps> = ({ memberName, mem
             value={subsystemCode}
             onChange={(e) => setSubsystemCode(e.target.value)}
           />
-          <div className="flex items-center gap-1 text-xs">
-            <Info size={12} />
-            <span>Allowed charset: [a-zA-Z0-9_-]</span>
-          </div>
+          {/* Removed allowed charset info */}
         </div>
 
         {/* Action buttons */}
