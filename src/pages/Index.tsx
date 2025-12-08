@@ -17,6 +17,9 @@ const Index = () => {
         <Link to="/security-servers" className="p-2 border inline-block self-center">
           Go to Security Servers Page
         </Link>
+        <Link to="/management-requests" className="p-2 border inline-block self-center">
+          Go to Management Requests Page
+        </Link>
       </div>
       <MadeWithDyad />
     </div>

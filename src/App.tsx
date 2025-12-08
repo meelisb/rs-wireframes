@@ -7,8 +7,10 @@ import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import MembersPage from "./pages/MembersPage";
 import MemberDetailsPage from "./pages/MemberDetailsPage";
-import SecurityServersPage from "./pages/SecurityServersPage"; // Import the new SecurityServersPage
-import SecurityServerDetailsPage from "./pages/SecurityServerDetailsPage"; // Import the new SecurityServerDetailsPage
+import SecurityServersPage from "./pages/SecurityServersPage";
+import SecurityServerDetailsPage from "./pages/SecurityServerDetailsPage";
+import ManagementRequestsPage from "./pages/ManagementRequestsPage"; // Import the new ManagementRequestsPage
+import ManagementRequestDetailsPage from "./pages/ManagementRequestDetailsPage"; // Import the new ManagementRequestDetailsPage
 
 const queryClient = new QueryClient();
 
@@ -22,8 +24,10 @@ const App = () => (
           <Route path="/" element={<Index />} />
           <Route path="/members" element={<MembersPage />} />
           <Route path="/members/:memberId" element={<MemberDetailsPage />} />
-          <Route path="/security-servers" element={<SecurityServersPage />} /> {/* Route for Security Servers Page */}
-          <Route path="/security-servers/:serverCode" element={<SecurityServerDetailsPage />} /> {/* Route for Security Server Details Page */}
+          <Route path="/security-servers" element={<SecurityServersPage />} />
+          <Route path="/security-servers/:serverCode" element={<SecurityServerDetailsPage />} />
+          <Route path="/management-requests" element={<ManagementRequestsPage />} /> {/* Route for Management Requests Page */}
+          <Route path="/management-requests/:requestId" element={<ManagementRequestDetailsPage />} /> {/* Route for Management Request Details Page */}
           {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
           <Route path="*" element={<NotFound />} />
         </Routes>
