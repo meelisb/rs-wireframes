@@ -1,7 +1,7 @@
 "use client";
 
 import { MadeWithDyad } from "@/components/made-with-dyad";
-import { Link } from "react-router-dom"; // Import Link
+import { Link } from "react-router-dom";
 
 const Index = () => {
   return (
@@ -13,6 +13,9 @@ const Index = () => {
         </p>
         <Link to="/members" className="p-2 border inline-block self-center">
           Go to UXP Members Page
+        </Link>
+        <Link to="/security-servers" className="p-2 border inline-block self-center">
+          Go to Security Servers Page
         </Link>
       </div>
       <MadeWithDyad />
