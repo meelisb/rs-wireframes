@@ -38,6 +38,7 @@ const SecurityServersPage = () => {
   const filteredServers = initialSecurityServers.filter(server =>
     server.code.toLowerCase().includes(searchTerm.toLowerCase()) ||
     server.ownerName.toLowerCase().includes(searchTerm.toLowerCase()) ||
+    server.ownerClass.toLowerCase().includes(searchTerm.toLowerCase()) || // Include ownerClass in search
     server.ownerCode.toLowerCase().includes(searchTerm.toLowerCase())
   );
 
@@ -64,7 +65,7 @@ const SecurityServersPage = () => {
         <table className="w-full text-left">
           <thead>
             <tr className="border-b">
-              <th className="p-2">Code</th>
+              <th className="p-2">Server Code</th> {/* Updated header */}
               <th className="p-2">Owner Name</th>
               <th className="p-2">Owner Class</th>
               <th className="p-2">Owner Code</th>

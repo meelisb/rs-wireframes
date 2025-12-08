@@ -79,7 +79,7 @@ const ManagementRequestsPage = () => {
               <th className="p-2">Type</th>
               <th className="p-2">Date</th>
               <th className="p-2">Source</th>
-              <th className="p-2">Owner Name</th>
+              <th className="p-2">Server Owner</th> {/* Updated header */}
               <th className="p-2">Server Code</th>
               <th className="p-2">Status</th>
               <th className="p-2">Actions</th>
@@ -92,7 +92,7 @@ const ManagementRequestsPage = () => {
                 <td className="p-2">{request.type}</td>
                 <td className="p-2">{request.date}</td>
                 <td className="p-2">{request.source}</td>
-                <td className="p-2">{request.ownerName} ({request.ownerClass})</td>
+                <td className="p-2">{request.ownerName}</td> {/* Removed (request.ownerClass) */}
                 <td className="p-2">{request.serverCode}</td>
                 <td className="p-2">{request.status}</td>
                 <td className="p-2">

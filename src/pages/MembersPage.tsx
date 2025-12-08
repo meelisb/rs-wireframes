@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from 'react';
-import { Search, Plus, Eye } from 'lucide-react'; // Removed Trash2
+import { Search, Plus, Eye } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import AddMemberDialog from '@/components/AddMemberDialog';
 import DeleteMemberDialog from '@/components/DeleteMemberDialog';
@@ -42,9 +42,6 @@ const MembersPage = () => {
   const [members, setMembers] = useState<Member[]>(initialMembers);
   const [searchTerm, setSearchTerm] = useState('');
   const [isAddMemberDialogOpen, setIsAddMemberDialogOpen] = useState(false);
-  // DeleteMemberDialog state is now managed in MemberDetailsPage
-  // const [isDeleteMemberDialogOpen, setIsDeleteMemberDialogOpen] = useState(false);
-  // const [memberToDelete, setMemberToDelete] = useState<Member | null>(null);
 
   const filteredMembers = members.filter(member =>
     member.name.toLowerCase().includes(searchTerm.toLowerCase()) ||
@@ -53,26 +50,17 @@ const MembersPage = () => {
   );
 
   const handleAddMember = (newMember: Omit<Member, 'id'>) => {
-    const id = (members.length + 1).toString(); // Simple ID generation for mock
+    const id = (members.length + 1).toString();
     setMembers([...members, { id, ...newMember }]);
     setIsAddMemberDialogOpen(false);
   };
-
-  // handleDeleteMember is now managed in MemberDetailsPage
-  // const handleDeleteMember = () => {
-  //   if (memberToDelete) {
-  //     setMembers(members.filter(m => m.id !== memberToDelete.id));
-  //     setMemberToDelete(null);
-  //     setIsDeleteMemberDialogOpen(false);
-  //   }
-  // };
 
   return (
     <div className="flex flex-col p-4 gap-4">
       {/* Screen name and purpose */}
       <div className="flex justify-between items-center">
         <div>
-          <h1 className="text-xl font-bold">UXP Members</h1>
+          <h1 className="text-xl font-bold">Members</h1> {/* Updated title */}
           <p className="text-sm">View and manage UXP members.</p>
         </div>
         <button
@@ -85,7 +73,7 @@ const MembersPage = () => {
 
 
       {/* Search Box */}
-      <div className="flex items-center gap-2 border p-2 w-full max-w-sm"> {/* Shortened search box */}
+      <div className="flex items-center gap-2 border p-2 w-full max-w-sm">
         <Search size={16} />
         <input
           type="text"
@@ -110,14 +98,13 @@ const MembersPage = () => {
           <tbody>
             {filteredMembers.map((member) => (
               <tr key={member.id} className="border-b last:border-b-0">
-                <td className="p-2">{member.name} ({member.memberClass})</td>
+                <td className="p-2">{member.name}</td> {/* Removed (member.memberClass) */}
                 <td className="p-2">{member.memberClass}</td>
                 <td className="p-2">{member.code}</td>
                 <td className="p-2 flex gap-2">
                   <Link to={`/members/${member.id}`} className="p-1 border">
                     <Eye size={16} />
                   </Link>
-                  {/* Removed Delete icon */}
                 </td>
               </tr>
             ))}
@@ -132,7 +119,6 @@ const MembersPage = () => {
           onAdd={handleAddMember}
         />
       )}
-      {/* DeleteMemberDialog is now triggered from MemberDetailsPage */}
     </div>
   );
 };

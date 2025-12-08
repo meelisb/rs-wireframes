@@ -15,8 +15,10 @@ const Sidebar = () => {
 
   return (
     <div className="flex flex-col h-full w-64 border-r bg-sidebar text-sidebar-foreground p-4">
-      <h2 className="text-2xl font-bold mb-6 text-sidebar-primary">UXP Admin</h2>
-      <nav className="flex flex-col gap-2">
+      <h2 className="text-xl font-bold text-sidebar-primary leading-tight">
+        INSTANCE NAME <br /> UXP Registry Server
+      </h2>
+      <nav className="flex flex-col gap-2 mt-6">
         {navItems.map((item) => (
           <Link
             key={item.path}

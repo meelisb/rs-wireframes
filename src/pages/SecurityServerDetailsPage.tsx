@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Trash2 } from 'lucide-react';
+import { Trash2, ArrowLeft } from 'lucide-react'; // Import ArrowLeft
 import DeleteSecurityServerDialog from '@/components/DeleteSecurityServerDialog';
 import CreateClientDeletionRequestDialog from '@/components/CreateClientDeletionRequestDialog';
 import CreateCertificateDeletionRequestDialog from '@/components/CreateCertificateDeletionRequestDialog';
@@ -198,11 +198,13 @@ const SecurityServerDetailsPage = () => {
     <div className="flex flex-col p-4 gap-4">
       {/* Screen name and purpose */}
       <div className="flex justify-between items-center">
-        <div>
+        <div className="flex items-center gap-2">
+          <button onClick={() => navigate('/security-servers')} className="p-1">
+            <ArrowLeft size={20} />
+          </button>
           <h1 className="text-xl font-bold">Security Server Details - {currentServerCode}</h1>
-          <p className="text-sm">View detailed information about the security server.</p>
         </div>
-        {serverDetails && serverDetails.serverCode !== '---' && ( // Only show delete button if a real server is loaded
+        {serverDetails && serverDetails.serverCode !== '---' && (
           <button onClick={() => setIsDeleteDialogOpen(true)} className="p-2 border flex items-center gap-1">
             <Trash2 size={16} /> Delete Server
           </button>
@@ -223,7 +225,7 @@ const SecurityServerDetailsPage = () => {
 
       {/* Clients Section */}
       <div className="border p-4 flex flex-col gap-2">
-        <h2 className="text-lg font-medium">Clients</h2>
+        <h2 className="text-lg font-medium">Security Server Clients</h2> {/* Updated title */}
         {serverDetails?.clients && serverDetails.clients.length > 0 ? (
           <div className="border">
             <table className="w-full text-left">

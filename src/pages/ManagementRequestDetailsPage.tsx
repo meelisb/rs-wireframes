@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
+import { ArrowLeft } from 'lucide-react'; // Import ArrowLeft
 import ApproveCertificateRegistrationDialog from '@/components/ApproveCertificateRegistrationDialog';
 import ApproveClientRegistrationDialog from '@/components/ApproveClientRegistrationDialog';
 import DeclineRegistrationDialog from '@/components/DeclineRegistrationDialog';
@@ -109,11 +110,10 @@ const ManagementRequestDetailsPage = () => {
 
   useEffect(() => {
     if (requestId) {
-      // Ensure requestDetails is always an object, even if empty, to avoid 'not found' message
       const foundRequest = mockManagementRequestDetails[requestId] || {
         id: requestId, received: '---', source: '---', status: '---',
         ownerName: '---', ownerClass: '---', ownerCode: '---', serverCode: '---',
-        address: '---', listeningPort: 0, requestObjectType: 'Client', // Default to client type if not found
+        address: '---', listeningPort: 0, requestObjectType: 'Client',
         clientDetails: { name: '---', class: '---', code: '---', subsystemCode: '---' }
       };
       setRequestDetails(foundRequest);
@@ -161,15 +161,26 @@ const ManagementRequestDetailsPage = () => {
   const complementaryRequestId = requestDetails?.complementaryRequestId || '---';
   const requestIdsForDialog = requestDetails?.complementaryRequestId && requestDetails.complementaryRequestId !== '---' ? `${currentRequestId} and ${complementaryRequestId}` : currentRequestId;
 
+  const requestObjectSectionTitle = requestDetails?.requestObjectType === 'Client'
+    ? 'Requested Client'
+    : requestDetails?.requestObjectType === 'Certificate'
+      ? 'Requested Authentication Certificate'
+      : 'Requested Object Information'; // Fallback title
+
   return (
     <div className="flex flex-col p-4 gap-4">
       {/* Screen name and purpose */}
-      <h1 className="text-xl font-bold">Management Request Details - {currentRequestId}</h1>
+      <div className="flex items-center gap-2">
+        <button onClick={() => navigate('/management-requests')} className="p-1">
+          <ArrowLeft size={20} />
+        </button>
+        <h1 className="text-xl font-bold">Management Request Details - {currentRequestId}</h1>
+      </div>
       <p className="text-sm">View detailed information about the management request.</p>
 
-      {/* Information about the Request Section */}
+      {/* Request Information Section */}
       <div className="border p-4 flex flex-col gap-2">
-        <h2 className="text-lg font-medium">Information about the Request</h2>
+        <h2 className="text-lg font-medium">Request Information</h2> {/* Updated title */}
         <p><strong>Request ID:</strong> {currentRequestId}</p>
         <p><strong>Received:</strong> {requestDetails?.received || '---'}</p>
         <p><strong>Source:</strong> {requestDetails?.source || '---'}</p>
@@ -182,9 +193,9 @@ const ManagementRequestDetailsPage = () => {
         )}
       </div>
 
-      {/* Information about the Security Server Section */}
+      {/* Security Server Information Section */}
       <div className="border p-4 flex flex-col gap-2">
-        <h2 className="text-lg font-medium">Information about the Security Server</h2>
+        <h2 className="text-lg font-medium">Security Server Information</h2> {/* Updated title */}
         <p><strong>Owner Name:</strong> {requestDetails?.ownerName || '---'}</p>
         <p><strong>Owner Class:</strong> {requestDetails?.ownerClass || '---'}</p>
         <p><strong>Owner Code:</strong> {requestDetails?.ownerCode || '---'}</p>
@@ -195,10 +206,10 @@ const ManagementRequestDetailsPage = () => {
 
       {/* Information about the Request Object Section */}
       <div className="border p-4 flex flex-col gap-2">
-        <h2 className="text-lg font-medium">Information about the Request Object</h2>
+        <h2 className="text-lg font-medium">{requestObjectSectionTitle}</h2> {/* Dynamic title */}
         {requestDetails?.requestObjectType === 'Certificate' && requestDetails.certificateDetails ? (
           <div>
-            <p><strong>For a Certificate:</strong></p>
+            {/* Removed "For a Certificate:" */}
             <p className="ml-4"><strong>CA:</strong> {requestDetails.certificateDetails.ca || '---'}</p>
             <p className="ml-4"><strong>Serial Number:</strong> {requestDetails.certificateDetails.serialNumber || '---'}</p>
             <p className="ml-4"><strong>Subject:</strong> {requestDetails.certificateDetails.subject || '---'}</p>
@@ -206,7 +217,7 @@ const ManagementRequestDetailsPage = () => {
           </div>
         ) : requestDetails?.requestObjectType === 'Client' && requestDetails.clientDetails ? (
           <div>
-            <p><strong>For a Client:</strong></p>
+            {/* Removed "For a Client:" */}
             <p className="ml-4"><strong>Name:</strong> {requestDetails.clientDetails.name || '---'}</p>
             <p className="ml-4"><strong>Class:</strong> {requestDetails.clientDetails.class || '---'}</p>
             <p className="ml-4"><strong>Code:</strong> {requestDetails.clientDetails.code || '---'}</p>

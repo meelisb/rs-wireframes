@@ -2,10 +2,10 @@
 
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { Plus, Trash2 } from 'lucide-react';
+import { Plus, Trash2, ArrowLeft } from 'lucide-react'; // Import ArrowLeft
 import AddSubsystemDialog from '@/components/AddSubsystemDialog';
 import DeleteSubsystemDialog from '@/components/DeleteSubsystemDialog';
-import DeleteMemberDialog from '@/components/DeleteMemberDialog'; // Import DeleteMemberDialog
+import DeleteMemberDialog from '@/components/DeleteMemberDialog';
 
 // Mock data for subsystems
 interface Subsystem {
@@ -124,9 +124,11 @@ const MemberDetailsPage = () => {
     <div className="flex flex-col p-4 gap-4">
       {/* Screen name and purpose */}
       <div className="flex justify-between items-center">
-        <div>
+        <div className="flex items-center gap-2">
+          <button onClick={() => navigate('/members')} className="p-1">
+            <ArrowLeft size={20} />
+          </button>
           <h1 className="text-xl font-bold">Member Details - {memberName}</h1>
-          <p className="text-sm">View and manage subsystems for {memberName}.</p>
         </div>
         {member && (
           <button
