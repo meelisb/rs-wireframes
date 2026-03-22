@@ -6,7 +6,7 @@ import { Link } from 'react-router-dom';
 import AddMemberDialog from '@/components/AddMemberDialog';
 import DeleteMemberDialog from '@/components/DeleteMemberDialog';
 
-// Mock data for UXP members
+// Mock data for X-Road members
 interface Member {
   id: string;
   name: string;
@@ -61,13 +61,13 @@ const MembersPage = () => {
       <div className="flex justify-between items-center">
         <div>
           <h1 className="text-xl font-bold">Members</h1> {/* Updated title */}
-          <p className="text-sm">View and manage UXP members.</p>
+          <p className="text-sm">View and manage X-Road members.</p>
         </div>
         <button
           onClick={() => setIsAddMemberDialogOpen(true)}
           className="p-2 border flex items-center gap-1"
         >
-          <Plus size={16} /> Add UXP Member
+          <Plus size={16} /> Add X-Road Member
         </button>
       </div>
 

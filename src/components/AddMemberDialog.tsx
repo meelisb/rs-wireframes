@@ -22,8 +22,8 @@ const AddMemberDialog: React.FC<AddMemberDialogProps> = ({ onClose, onAdd }) => 
     <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50 p-4">
       <div className="bg-white p-6 border flex flex-col gap-4 w-full max-w-md">
         {/* Screen name and purpose */}
-        <h2 className="text-lg font-bold">Add UXP Member</h2>
-        <p className="text-sm">Enter details for the new UXP member.</p>
+        <h2 className="text-lg font-bold">Add X-Road Member</h2>
+        <p className="text-sm">Enter details for the new X-Road member.</p>
 
         {/* Input fields */}
         <div className="flex flex-col gap-2">
