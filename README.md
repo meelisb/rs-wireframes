@@ -1,1 +1,1 @@
-# Welcome to your Dyad app
+# Created with Dyad app
